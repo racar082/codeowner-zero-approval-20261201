@@ -14,3 +14,9 @@
 # Other places GitHub reads a CODEOWNERS file from.
 /CODEOWNERS @racar082
 /docs/CODEOWNERS @racar082
+
+# Probe lines for the scratch test only. They are not part of the proposed real file.
+# @ghost exists but has no write access here. The second user does not exist.
+/probe-no-access/ @ghost
+/probe-unknown/ @no-such-user-codeowner-probe-20261201
+/probe-mixed/ @ghost @racar082
