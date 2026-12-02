@@ -6,7 +6,9 @@ on:
       branch:
         required: true
       path:
-        required: true
+        description: Leave empty to open a PR from a branch that already exists.
+        required: false
+        default: ''
       title:
         required: true
 permissions:
@@ -24,11 +26,13 @@ jobs:
     steps:
       - run: |
           set -euo pipefail
-          base_sha=$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)
-          gh api -X POST "repos/$REPO/git/refs" -f ref="refs/heads/$BRANCH" -f sha="$base_sha" >/dev/null
-          existing=$(gh api "repos/$REPO/contents/$FILE?ref=$BRANCH" --jq .sha 2>/dev/null || true)
-          content=$(printf 'bot edit %s\n' "$(date -u +%s)" | base64 -w0)
-          args=(-f message="$TITLE" -f content="$content" -f branch="$BRANCH")
-          if [ -n "$existing" ]; then args+=(-f sha="$existing"); fi
-          gh api -X PUT "repos/$REPO/contents/$FILE" "${args[@]}" >/dev/null
+          if [ -n "$FILE" ]; then
+            base_sha=$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)
+            gh api -X POST "repos/$REPO/git/refs" -f ref="refs/heads/$BRANCH" -f sha="$base_sha" >/dev/null
+            existing=$(gh api "repos/$REPO/contents/$FILE?ref=$BRANCH" --jq .sha 2>/dev/null || true)
+            content=$(printf 'bot edit %s\n' "$(date -u +%s)" | base64 -w0)
+            args=(-f message="$TITLE" -f content="$content" -f branch="$BRANCH")
+            if [ -n "$existing" ]; then args+=(-f sha="$existing"); fi
+            gh api -X PUT "repos/$REPO/contents/$FILE" "${args[@]}" >/dev/null
+          fi
           gh pr create --repo "$REPO" --base main --head "$BRANCH" --title "$TITLE" --body "Opened by github-actions[bot] for the scratch test."
