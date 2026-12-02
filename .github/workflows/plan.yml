@@ -1,0 +1,12 @@
+name: Plan
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+permissions:
+  contents: read
+jobs:
+  plan:
+    name: 'plan:terragrunt'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "dummy plan, always green"

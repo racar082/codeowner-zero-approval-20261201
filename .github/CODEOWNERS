@@ -1,0 +1,16 @@
+# Scratch test file. Same path patterns as the proposed real file.
+# Only these paths are owned. Unit files stay un-owned on purpose (no "*" rule).
+
+# CI workflows, CI scripts, and this file.
+/.github/ @racar082
+
+# Helper scripts that CI runs.
+/scripts/ @racar082
+
+# Parent Terragrunt files: <tenant>/<env>/terragrunt.hcl.
+# "*" does not match "/", so unit files deeper down do not match.
+/*/*/terragrunt.hcl @racar082
+
+# Other places GitHub reads a CODEOWNERS file from.
+/CODEOWNERS @racar082
+/docs/CODEOWNERS @racar082
