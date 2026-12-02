@@ -2,7 +2,6 @@
 # Only these paths are owned. Unit files stay un-owned on purpose (no "*" rule).
 
 # CI workflows, CI scripts, and this file.
-/.github/ @racar082
 
 # Helper scripts that CI runs.
 /scripts/ @racar082
